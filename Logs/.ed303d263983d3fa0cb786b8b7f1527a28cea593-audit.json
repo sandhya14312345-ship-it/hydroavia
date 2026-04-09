@@ -1,0 +1,65 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/home/saidurga/Public/demoV1/Logs/.ed303d263983d3fa0cb786b8b7f1527a28cea593-audit.json",
+    "files": [
+        {
+            "date": 1772165233447,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-02-27_error.log",
+            "hash": "cde1e31bc6942112eb9f647523c2aed5d1257b2027522f4dee7d8b5164466b47"
+        },
+        {
+            "date": 1772424027533,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-02_error.log",
+            "hash": "09cc68c04c6fa7552c19f116ac6aa23ada7a747a9801519094771e63c0787e84"
+        },
+        {
+            "date": 1772510843448,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-03_error.log",
+            "hash": "55a8b9aba759cf36b73ec7eeab631c5ee1bc3c32a57a7418dd61846b86ccf29c"
+        },
+        {
+            "date": 1772599060031,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-04_error.log",
+            "hash": "6af8124c63a640335f87eb01439b817dc07ab9fc629f3699613bc79110deb8c2"
+        },
+        {
+            "date": 1772683654040,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-05_error.log",
+            "hash": "4c1db996b086fcb905799a579cf85c0e0f649c558ae5b017c08b814a56508265"
+        },
+        {
+            "date": 1772770499956,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-06_error.log",
+            "hash": "6d9c847b2a09d3e948e257cefdf55df38b604aee9656c043af3819b5f6e0850b"
+        },
+        {
+            "date": 1772856647627,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-07_error.log",
+            "hash": "04be8b25ef486a1591bf54c33b5946b1f31de60f3764414751d9492d609f0c1f"
+        },
+        {
+            "date": 1773028996999,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-09_error.log",
+            "hash": "086314191267b39e3418fb8fad29f8657a22ee33721806d2b3ff5c2b11259534"
+        },
+        {
+            "date": 1773115652516,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-10_error.log",
+            "hash": "e9ec80fe6e3e7918bd5242c4a557f530958fe37a7836dabfd05abd08a81ffe2b"
+        },
+        {
+            "date": 1773203089930,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-11_error.log",
+            "hash": "67e32c49b17f4d73a14329ebe39fc4ef922415ec433e4b9cf521c2b1e8ec5e92"
+        },
+        {
+            "date": 1773288540511,
+            "name": "/home/saidurga/Public/demoV1/Logs/mr_2026-03-12_error.log",
+            "hash": "6587c80afbc1eff30fb16c0b70ec37ef526d21256d6c8db6b1235e2408a0ec29"
+        }
+    ],
+    "hashType": "sha256"
+}

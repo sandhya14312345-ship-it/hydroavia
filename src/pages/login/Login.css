@@ -1,0 +1,9 @@
+.no-border-input,
+.no-border-input:focus,
+.no-border-input:hover,
+.no-border-input:active,
+.form-control:focus {
+    /* border: none !important; */
+    box-shadow: none !important;
+    outline: none !important;
+}

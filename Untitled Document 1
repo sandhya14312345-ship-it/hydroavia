@@ -1,0 +1,144 @@
+Project Root Structure
+hydroavia/
+├── node_modules/
+├── Logs/
+├── Backend/
+├── src/
+├── dist/
+├── public/
+├── package-lock.json
+├── package.json
+├── vite.config.js
+├── index.html
+└── "Untitled Document 1"
+
+Frontend Source (src/)
+src/
+├── app/
+│   ├── contextapi/
+│   │   └── UserDetailsContext.jsx
+│   ├── customHooks/
+│   │   ├── UseMissionsList.jsx
+│   │   ├── UsePageUserDetails.jsx
+│   │   ├── UseProjectsList.jsx
+│   │   ├── UseTaskDetails.jsx
+│   │   ├── useTimeZonelist.jsx
+│   │   ├── UseUserDetails.jsx
+│   │   └── UseUserRoleList.jsx
+│   ├── reducers/
+│   │   ├── homeSlice.jsx
+│   │   ├── themeSlice.jsx
+│   │   └── tokenSlice.jsx
+│   └── Store.jsx
+├── components/
+│   ├── assets/
+│   │   └── CreateAsset.jsx
+│   ├── company/
+│   │   └── CompanyInfoEdit.jsx
+│   ├── dashboard/
+│   │   ├── AlertCard.jsx
+│   │   ├── AlertsPanel.jsx
+│   │   ├── BuildingPortfolioCard.jsx
+│   │   ├── constants.jsx
+│   │   ├── DetailView.jsx
+│   │   ├── RecentTrendsCard.jsx
+│   │   ├── RiskBadge.jsx
+│   │   ├── Sidebar.jsx
+│   │   ├── StatCard.jsx
+│   │   └── StatusBadge.jsx
+│   ├── mission/
+│   │   └── CreateMissionForm.jsx
+│   ├── productadmin/
+│   │   ├── CompanyInformation.jsx
+│   │   ├── CompanyThemeForm.jsx
+│   │   ├── CreateCompany.jsx
+│   │   └── CreateUseForm.jsx
+│   ├── projects/
+│   │   ├── CreateProject.jsx
+│   │   ├── CreateProjectForm.jsx
+│   │   ├── mapControl.css
+│   │   ├── MapControls.jsx
+│   │   └── PlyView.jsx
+│   ├── settings/
+│   │   ├── roles/
+│   │   │   ├── CreateRole.jsx
+│   │   │   ├── RoleAccesBilities.jsx
+│   │   │   └── RoleDetails.jsx
+│   │   ├── theme/
+│   │   │   └── ThemeSettingsEdit.jsx
+│   │   └── users/
+│   │       ├── createuser.css
+│   │       └── CreateUser.jsx
+│   ├── tasks/
+│   │   ├── ActivitySidebar.jsx
+│   │   ├── AttachImageTask.jsx
+│   │   ├── Avatar.jsx
+│   │   ├── constants.jsx
+│   │   ├── CreateTaskForm.jsx
+│   │   ├── CreateTaskModal.jsx
+│   │   ├── IssueDetails.jsx
+│   │   ├── RecordAudio.jsx
+│   │   ├── TaskListTable.jsx
+│   │   ├── TaskView.jsx
+│   │   └── taskviewStyle.css
+│   ├── UserProfile/
+│   │   ├── AccountStatus.jsx
+│   │   ├── AccountStatusEdit.jsx
+│   │   ├── BasicDetails.jsx
+│   │   ├── ChangePassword.jsx
+│   │   ├── EmploymentInfo.jsx
+│   │   └── PersonalDetailsEdit.jsx
+│   └── workerDashboard/
+│       ├── CurrentTaskCard.jsx
+│       ├── NextMissionCard.jsx
+│       ├── ProgressCard.jsx
+│       ├── RecentProgressCard.jsx
+│       └── TaskCard.jsx
+├── dist/ (build artifacts)
+│   ├── assets/
+│   │   ├── [many .js/.css files]
+│   └── index.html
+├── maincompoents/
+│   ├── FolderGrid.jsx
+│   ├── Header.jsx
+│   ├── QuickActions.jsx
+│   └── Sidebar.jsx
+├── pages/
+│   ├── about/, assets/, contact/, dashboard/, home/, login/
+│   ├── managerDashbaord/, mission/, productadmin/, profile/
+│   ├── projectManager/, projects/, reports/, settings/, tasks/
+│   └── workerDashboard/
+│   └── mission/
+│       ├── MissionDashboard.jsx
+│       └── MissionList.jsx
+├── services/
+│   ├── asset/, company/, layer/, login/, missions/
+│   ├── projects/, roles/, tasks/, theme/, users/
+│   ├── apiConfiguration.jsx
+│   └── axiosBaseQuery.jsx
+│   └── [individual service files like assetService.jsx]
+├── superspl/
+│   └── dist/ (PWA/service worker files)
+├── App.jsx, constants.jsx, FullPageLoader.jsx, i18n.js
+├── index.css, index.html, Layout.jsx, main.jsx
+├── PrivateRoutes.jsx, UserProfile.jsx, WebPageRoute.jsx
+└── [config files: package.json, vite.config.js, etc.]
+
+
+
+Backend Structure
+Backend/
+├── app/
+│   ├── controllers/
+│   │   ├── asset/, layers/, login/, missions/
+│   │   ├── projects/, settings/, task/
+│   │   └── home.js
+│   └── services/
+│       ├── asset/, layers/, login/, missions/
+│       ├── projects/, settings/, task/
+│       └── home.js
+├── config/, outputs/, plyfiles/, public/
+├── schema/, temp_outputs/, utilities/
+├── server.js, server.py
+├── extract-trans.js, newser.py, translate.json
+└── yolov8s.pt

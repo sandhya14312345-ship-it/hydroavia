@@ -1,0 +1,81 @@
+      .ha-risk-variant {
+            border-color: #fef3c7;
+        }
+
+        .ha-cost-variant {
+            background: linear-gradient(135deg, white 0%, #eff6ff 100%);
+            border-color: var(--ha-blue-100);
+        }
+
+        .ha-insight-bar {
+            background-color: var(--ha-indigo-600);
+            border-radius: 1rem;
+            padding: 1rem;
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.1);
+        }
+
+        
+        .ha-table-container {
+            border-radius: 1rem;
+            border: 1px solid var(--ha-slate-100);
+            background: white;
+            overflow: hidden;
+        }
+
+        .ha-table-header {
+            background-color: var(--ha-slate-50);
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--ha-slate-400);
+            font-weight: 600;
+        }
+
+        .ha-table thead th {
+            padding: 16px 24px;
+            border: none;
+        }
+
+        .ha-table tbody td {
+            padding: 16px 24px;
+            vertical-align: middle;
+            border-bottom: 1px solid var(--ha-slate-50);
+        }
+
+        
+        .ha-badge {
+            padding: 4px 10px;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ha-badge-red { background: #fef2f2; color: #dc2626; }
+        .ha-badge-amber { background: #fffbeb; color: #d97706; }
+        .ha-badge-emerald { background: #ecfdf5; color: #059669; }
+
+        .ha-indicator {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .ha-btn-primary {
+            background-color: var(--ha-blue-600);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 700;
+            transition: all 0.2s;
+            box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+        }
+
+        .ha-btn-primary:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-1px);
+        }

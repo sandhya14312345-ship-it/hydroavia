@@ -1,0 +1,46 @@
+.rs-uploader {
+    border: none !important;
+}
+
+/* If using drag & drop uploader */
+.rs-uploader-drag {
+    border: none !important;
+    background: transparent;
+}
+
+.rs-uploader-picture,
+.rs-uploader-picture-text {
+    border: none !important;
+}
+
+.rs-uploader-trigger {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.rs-uploader-trigger,
+.rs-uploader-trigger-customize {
+    border: none !important;
+
+}
+
+.reviewName {
+    border-radius: 50%;
+    margin: 5px 5px;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bolder;
+    padding: 15px;
+}
+
+.profileimg {
+  border-radius: 60%;
+  background-color: white;
+  border: 1px solid white;
+  width: 120px;
+  height: 120px;
+}

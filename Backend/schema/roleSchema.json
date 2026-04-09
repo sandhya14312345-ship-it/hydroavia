@@ -1,0 +1,59 @@
+{
+    "role": "",
+    "productAdmin": false,
+    "productSupport": false,
+    "partnerAdmin": false,
+    "partnerSupport": false,
+    "admin": false,
+    "default": false,
+    "deleted": false,
+    "accessLevel": [
+        "Company",
+        "Client",
+        "User"
+    ],
+    "rolesAcess": [],
+    "accessibilitySettings": {
+  "buildings": {
+    "enabled": true,
+    "visible": true
+  },
+  "assets": {
+    "enabled": true,
+    "visible": true
+  },
+  "missions": {
+    "enabled": true,
+    "visible": true
+  },
+  "inspections": {
+    "enabled": true,
+    "visible": true
+  },
+  "tasks": {
+    "enabled": true,
+    "visible": true,
+    "createTask":true
+  },
+  "map": {
+    "enabled": true,
+    "visible": true
+  },
+  "reports": {
+    "enabled": true,
+    "visible": true
+  },
+  "alerts": {
+    "enabled": true,
+    "visible": true
+  },
+  "settings": {
+    "enabled": true,
+    "visible": true
+  }
+},
+    "companyID": "",
+    "userID": "",
+    "createdAt": "",
+    "updatedAt": ""
+}

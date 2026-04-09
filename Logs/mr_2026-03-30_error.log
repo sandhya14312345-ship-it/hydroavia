@@ -1,0 +1,15 @@
+2026-03-30 09:49:29,946 | ERROR  | MR |     at file | Unknown | 0 | EHC - QJ330P | ReferenceError: insertMissiontFiles is not defined
+    at file:///home/verababu/Downloads/hydroavia/Backend/app/services/missions/missionservice.js:448:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2026-03-30 09:49:32,831 | ERROR  | MR |     at file | Unknown | 0 | EHC - QJ330P | ReferenceError: insertMissiontFiles is not defined
+    at file:///home/verababu/Downloads/hydroavia/Backend/app/services/missions/missionservice.js:448:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2026-03-30 09:49:33,906 | ERROR  | MR |     at file | Unknown | 0 | EHC - QJ330P | ReferenceError: insertMissiontFiles is not defined
+    at file:///home/verababu/Downloads/hydroavia/Backend/app/services/missions/missionservice.js:448:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2026-03-30 09:49:34,930 | ERROR  | MR |     at file | Unknown | 0 | EHC - QJ330P | ReferenceError: insertMissiontFiles is not defined
+    at file:///home/verababu/Downloads/hydroavia/Backend/app/services/missions/missionservice.js:448:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+2026-03-30 09:49:35,917 | ERROR  | MR |     at file | Unknown | 0 | EHC - QJ330P | ReferenceError: insertMissiontFiles is not defined
+    at file:///home/verababu/Downloads/hydroavia/Backend/app/services/missions/missionservice.js:448:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)

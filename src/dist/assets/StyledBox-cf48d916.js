@@ -1,0 +1,1 @@
+import{f as c,c as S,e as x,g as d,B as f,a as i}from"./Transition-f5b14874.js";import{R as p}from"./index-1d2156ef.js";const t=c((o,s)=>{const{as:a,color:r,name:e,style:l,size:m,...n}=o,y=S(l,d(m,e),x(r,e));return p.createElement(f,i({as:a,ref:s,style:y},n))});t.displayName="StyledBox";const R=t;export{R as S};

@@ -1,0 +1,55 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/home/verababu/Downloads/hydroavia/Logs/.4003d11787607b0780ffa6bd991cdd60bb5ba1c5-audit.json",
+    "files": [
+        {
+            "date": 1774590374424,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-03-27_error.log",
+            "hash": "995a4d176b6b17761176fadd9efd0882ab8c10f72353df00bdc10c6bbc5eae59"
+        },
+        {
+            "date": 1774842589572,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-03-30_error.log",
+            "hash": "24ed5a52b0dcb4e658bda1418269a8289dc500f580b9f2362f86384b046a9a3b"
+        },
+        {
+            "date": 1775038119833,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-01_error.log",
+            "hash": "8c4da40884c2f376a89c05547430197e00b95e53e0ff15d049005d2f1c2d9969"
+        },
+        {
+            "date": 1775111505245,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-02_error.log",
+            "hash": "44b415f9497fc0eb8dc777442a88e54745be98be4d663a3c26e2fa46a65bc6cd"
+        },
+        {
+            "date": 1775207544960,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-03_error.log",
+            "hash": "01ef2d7b2bcba7b31d2c5959c308129d273d93f17bf98741ebe1f001c87a7644"
+        },
+        {
+            "date": 1775460134595,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-06_error.log",
+            "hash": "bbf2a1f3c2a54f7c12e8f613b0eb20b58fd1a6cd7a067065fca768ac1a02461c"
+        },
+        {
+            "date": 1775544025212,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-07_error.log",
+            "hash": "96e7244070ab838f0a641e5ac49b3c7ed5893e0a2819954abfcbb10150ae635c"
+        },
+        {
+            "date": 1775632146047,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-08_error.log",
+            "hash": "e139631f7806a9094357b0c76c9690766a21dbe882d8474cb0f5d115685fabe7"
+        },
+        {
+            "date": 1775707623206,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-09_error.log",
+            "hash": "fb049b533b1a99896df416a258651ac001e2bbc0129e1bd8bb5afdc53e78aa16"
+        }
+    ],
+    "hashType": "sha256"
+}

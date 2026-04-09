@@ -1,0 +1,108 @@
+2026-03-03 18:47:16,908 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:16,919 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:16,943 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,102 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,185 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,188 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,217 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,227 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,279 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,301 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,307 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)
+2026-03-03 18:47:17,367 | ERROR  | MR | Error | Unknown | 0 | uncaughtException: bind EADDRINUSE 0.0.0.0:3103
+Error: bind EADDRINUSE 0.0.0.0:3103
+    at listenOnPrimaryHandle (node:net:1819:18)
+    at rr (node:internal/cluster/child:162:12)
+    at Worker.<anonymous> (node:internal/cluster/child:112:7)
+    at process.onInternalMessage (node:internal/cluster/utils:49:5)
+    at process.emit (node:events:526:35)
+    at emit (node:internal/child_process:937:14)
+    at process.processTicksAndRejections (node:internal/process/task_queues:83:21)

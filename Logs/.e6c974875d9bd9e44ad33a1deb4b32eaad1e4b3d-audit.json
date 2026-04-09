@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "/home/verababu/Downloads/hydroavia1/Logs/.e6c974875d9bd9e44ad33a1deb4b32eaad1e4b3d-audit.json",
+    "files": [
+        {
+            "date": 1774430454205,
+            "name": "/home/verababu/Downloads/hydroavia1/Logs/mr_2026-03-25_info.log",
+            "hash": "4ff70cea76131a198ff8a957d9961096e98942ce79c73152323e57e32661ce96"
+        }
+    ],
+    "hashType": "sha256"
+}

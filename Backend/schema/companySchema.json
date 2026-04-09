@@ -1,0 +1,43 @@
+{
+    "role": "",
+    "companyID": "",
+    "accessibilitySettings":{
+  "buildings": {
+    "enabled": true,
+    "visible": true
+  },
+  "assets": {
+    "enabled": true,
+    "visible": true
+  },
+  "missions": {
+    "enabled": true,
+    "visible": true
+  },
+  "inspections": {
+    "enabled": true,
+    "visible": true
+  },
+  "tasks": {
+    "enabled": true,
+    "visible": true,
+     "createTask":true
+  },
+  "map": {
+    "enabled": true,
+    "visible": true
+  },
+  "reports": {
+    "enabled": true,
+    "visible": true
+  },
+  "alerts": {
+    "enabled": true,
+    "visible": true
+  },
+  "settings": {
+    "enabled": true,
+    "visible": true
+  }
+}
+}

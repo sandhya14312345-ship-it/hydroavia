@@ -1,0 +1,1 @@
+import{r as o}from"./index-1d2156ef.js";const r=["xxl","xl","lg","md","sm","xs"],a="xs",e=o.createContext({prefixes:{},breakpoints:r,minBreakpoint:a});function p(t,n){const{prefixes:s}=o.useContext(e);return t||s[n]||n}function x(){const{breakpoints:t}=o.useContext(e);return t}function u(){const{minBreakpoint:t}=o.useContext(e);return t}export{x as a,u as b,p as u};
