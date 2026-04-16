@@ -1,49 +1,4 @@
 
-/*
-import missionservice from "../../services/missions/missionservice.js"
-
-const functions = {};
-
-functions.missionslist = async (req, res) => {
-    try {
-        let timezoneList = await missionservice.missionslist(req.user);
-        res.send(timezoneList);
-    } catch (err) {
-        logger.error("EHC - QJ330P | " + err.stack);
-        res.send({ success: false, message: "Please try again later" });
-    }
-};
-
-functions.createMission = async (req, res) => {
-    try {
-        let result = await missionservice.createMission(req.user, req.body);
-        res.send(result);
-    } catch (err) {
-        logger.error("EHC - QJ330P | " + err.stack);
-        res.send({ success: false, message: "Please try again later" });
-    }
-};
-
-// NEW: Start Gaussian + YOLO training
-functions.startTraining = async (req, res) => {
-    try {
-        const response = await fetch('http://localhost:5000/api/start-training', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ mission_folder: req.body.mission_folder })
-        });
-        const data = await response.json();
-        res.send({ success: true, data });
-    } catch (err) {
-        logger.error("Training start failed:", err);
-        res.send({ success: false, message: "Training failed to start" });
-    }
-};
-
-export default functions;
-
-*/
-
 // app/controllers/missions/missions.js
 // Thin HTTP layer – all business logic lives in missionservice.js
 

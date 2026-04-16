@@ -10,4 +10,12 @@
 
 sudo systemctl start mongod.service
 
+main files responsible for showing the aidetcetions
 
+1./home/verababu/Downloads/hydroavia/src/components/projects/PlyView.jsx
+2./home/verababu/Downloads/hydroavia/src/pages/mission/MissionDashboard.jsx
+3./home/verababu/Downloads/hydroavia/src/services/missions/missionService.jsx
+4./home/verababu/Downloads/hydroavia/Backend/server.py
+5./home/verababu/Downloads/hydroavia/Backend/app/controllers/missions/missions.js
+6./home/verababu/Downloads/hydroavia/Backend/app/services/missions/missionservice.js
+7./home/verababu/Downloads/hydroavia/Backend/config/routes.js

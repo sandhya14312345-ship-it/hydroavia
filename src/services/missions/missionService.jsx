@@ -1,48 +1,4 @@
-/*
-import { apiConfiguration } from "../apiConfiguration";
-
-apiConfiguration.injectEndpoints({
-
-    endpoints(build) {
-        return {
-            getMissionsList: build.query({
-                query: () => ({
-                    url: "/missions/missionslist",
-                    method: "get",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    data: {
-
-                    },
-                }),
-
-                providesTags: [{ type: "missions", id: "missionslist" }],
-            }),
-            createMission: build.mutation({
-                query: (body) => ({
-                    url: "/missions/createmission",
-                    method: "post",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    data: body,
-                }),
-
-                invalidatesTags: [{ type: "missions", id: "missionslist" },],
-            })
-
-        };
-    },
-});
-
-export const {
-    useGetMissionsListQuery,
-    useCreateMissionMutation
-} = apiConfiguration;
-*/
-
-// src/services/missionservice.jsx  (frontend RTK Query slice)
+// src/services/missionservice.jsx  (frontend RTK Query slice)//unique frmaes only showing with all other frames null
 import { apiConfiguration } from "../apiConfiguration";
 
 apiConfiguration.injectEndpoints({
