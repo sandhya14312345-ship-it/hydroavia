@@ -6,21 +6,6 @@
     "auditLog": "/home/verababu/Downloads/hydroavia/Logs/.4003d11787607b0780ffa6bd991cdd60bb5ba1c5-audit.json",
     "files": [
         {
-            "date": 1775111505245,
-            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-02_error.log",
-            "hash": "44b415f9497fc0eb8dc777442a88e54745be98be4d663a3c26e2fa46a65bc6cd"
-        },
-        {
-            "date": 1775207544960,
-            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-03_error.log",
-            "hash": "01ef2d7b2bcba7b31d2c5959c308129d273d93f17bf98741ebe1f001c87a7644"
-        },
-        {
-            "date": 1775460134595,
-            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-06_error.log",
-            "hash": "bbf2a1f3c2a54f7c12e8f613b0eb20b58fd1a6cd7a067065fca768ac1a02461c"
-        },
-        {
             "date": 1775544025212,
             "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-07_error.log",
             "hash": "96e7244070ab838f0a641e5ac49b3c7ed5893e0a2819954abfcbb10150ae635c"
@@ -59,6 +44,21 @@
             "date": 1776313386395,
             "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-16_error.log",
             "hash": "636b28bb89778d9dd5136eef75e9808e8153d8ff1eaba60971b32fe91a396bc9"
+        },
+        {
+            "date": 1776397806434,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-17_error.log",
+            "hash": "069958d0b46d472c8a33f8363c91279c4a280ac6edf4e9c07bb111c279ef8632"
+        },
+        {
+            "date": 1776656165861,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-20_error.log",
+            "hash": "c60fd3ed22891c27096288bf3662d06fc9b31c594fbf8d5a8b2c3e7570cf55e2"
+        },
+        {
+            "date": 1776745145321,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-21_error.log",
+            "hash": "34dd0b1b260923d761f1813c20593956bb0dfebcb0f21a61f7fd0c28732dcd4c"
         }
     ],
     "hashType": "sha256"

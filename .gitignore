@@ -2,5 +2,6 @@ Backend/public/missions/
 Backend/temp_outputs/
 Backend/plyfiles/
 Backend/outputs/
+Logs
 node_modules/
 .DS_Store

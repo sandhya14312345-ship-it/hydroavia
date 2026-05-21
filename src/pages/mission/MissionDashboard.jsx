@@ -1,771 +1,603 @@
-
-// //adding the full button functionlaity===========================================
-// import React, { useEffect, useRef } from 'react';
-// import {
-//     Plane, CloudSun, Wind, Package, Box, Map as MapIcon,
-//     ChevronRight, Info, Droplets, ArrowUpRight,
-//     ArrowDownRight, Maximize2,
-// } from 'lucide-react';
-// import * as echarts from "echarts";
-// import { useParams } from 'react-router-dom';
-
-// import PlyView from '../../components/projects/PlyView';
-// import { useGetMissionDetailsQuery } from '../../services/missions/missionService';
-// //import { useGetMissionDetailsQuery } from '../../services/missionservice';
-
-// // ─── Icon map: COCO class → Lucide icon ───────────────────────────────────────
-// const CLASS_ICON_MAP = {
-//     book:           <Package  size={14} className="me-2 text-info"      />,
-//     chair:          <Box      size={14} className="me-2 text-warning"   />,
-//     kite:           <Plane    size={14} className="me-2 text-primary"   />,
-//     keyboard:       <Box      size={14} className="me-2 text-secondary" />,
-//     cup:            <Droplets size={14} className="me-2 text-success"   />,
-//     "dining table": <Box      size={14} className="me-2 text-danger"    />,
-//     umbrella:       <Info     size={14} className="me-2 text-primary"   />,
-//     bed:            <Box      size={14} className="me-2 text-secondary" />,
-//     tv:             <Box      size={14} className="me-2 text-warning"   />,
-// };
-// const defaultIcon = <Info size={14} className="me-2 text-muted" />;
-
-// // ─────────────────────────────────────────────────────────────────────────────
-// const MissionDashboard = () => {
-//     const heatmapRef = useRef(null);
-//     const leftPlyRef = useRef(null);
-//     const { projectID } = useParams();
-
-//     // Real mission data
-//     const { data: missionData, isLoading: missionLoading } =
-//         useGetMissionDetailsQuery(projectID, { skip: !projectID });
-
-//     const mission      = missionData?.result;
-//     const objectCounts = mission?.AIDetectedMilestones?.Object ?? {};
-//     const topObjects   = Object.entries(objectCounts)
-//         .sort(([, a], [, b]) => b - a)
-//         .slice(0, 6);
-
-//     // ── Heatmap ───────────────────────────────────────────────────────────────
-//     useEffect(() => {
-//         if (!heatmapRef?.current) return;
-//         const chart  = echarts.init(heatmapRef.current);
-//         const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-//         const days   = ['M','T','W','T','F','S','S'];
-//         const data   = [];
-//         for (let m = 0; m < 12; m++)
-//             for (let d = 0; d < 7; d++)
-//                 data.push([m, d, Math.floor(Math.random() * 10)]);
-
-//         chart.setOption({
-//             tooltip: { position: 'top' },
-//             grid: { height: '80%', top: '5%', bottom: '15%', left: '30px', right: '10px' },
-//             xAxis: {
-//                 type: 'category', data: months,
-//                 splitArea: { show: false }, axisLine: { show: false }, axisTick: { show: false },
-//                 axisLabel: { color: '#adb5bd', fontSize: 10 },
-//             },
-//             yAxis: {
-//                 type: 'category', data: days,
-//                 splitArea: { show: false }, axisLine: { show: false }, axisTick: { show: false },
-//                 axisLabel: { color: '#adb5bd', fontSize: 10 },
-//             },
-//             visualMap: {
-//                 min: 0, max: 10, show: false, orient: 'horizontal', left: 'center', bottom: '0%',
-//                 inRange: { color: ['#f8f9fa','#d1e7dd','#48bb78','#2f855a'] },
-//             },
-//             series: [{
-//                 name: 'Activity', type: 'heatmap', data,
-//                 label: { show: false },
-//                 itemStyle: { borderRadius: 3, borderWidth: 2, borderColor: '#fff' },
-//             }],
-//         });
-
-//         const onResize = () => chart.resize();
-//         window.addEventListener('resize', onResize);
-//         return () => window.removeEventListener('resize', onResize);
-//     }, []);
-
-//     const syncLeftToRight = () => {};
-
-//     // ─────────────────────────────────────────────────────────────────────────
-//     return (
-//         <div className="container-fluid pb-4">
-
-//             {/* Header */}
-//             <div className="d-flex justify-content-between align-items-center mb-4">
-//                 <div className="d-flex align-items-center gap-3">
-//                     <div className="bg-primary bg-opacity-10 p-2 rounded-3 text-primary">
-//                         <MapIcon size={24} />
-//                     </div>
-//                     <div>
-//                         <h4 className="fw-bold m-0 text-dark">
-//                             {mission?.name ?? "HydroAvia"}{" "}
-//                             <span className="text-muted fw-normal">DASHBOARD</span>
-//                         </h4>
-//                     </div>
-//                 </div>
-//             </div>
-
-//             <div className="row g-4">
-
-//                 {/* 3-D Splat – PlyView owns its own +/−/fullscreen buttons */}
-//                 <div className="col-12 col-xl-8">
-//                     <div className="card border-0 shadow-sm h-100 glass-card">
-//                         <div className="p-1">
-//                             {projectID && (
-//                                 <PlyView
-//                                     plyurl={projectID}
-//                                     ref={leftPlyRef}
-//                                     onViewChange={syncLeftToRight}
-//                                     height="600px"
-//                                 />
-//                             )}
-//                         </div>
-//                     </div>
-//                 </div>
-
-//                 {/* Sidebar */}
-//                 <div className="col-12 col-xl-4">
-//                     {/* Daily Material Change */}
-//                     <div className="card border-0 shadow-sm rounded-4 p-4 mb-4 glass-card">
-//                         <h6 className="fw-bold text-secondary small mb-4 text-uppercase">Daily Material Change</h6>
-//                         <div className="vstack gap-3">
-//                             {[
-//                                 { name: 'Steel',  delta: '+ 4 Tons', pct: '+1.3%', trend: 'up',   icon: <Box      size={16} className="text-primary"   /> },
-//                                 { name: 'Cement', delta: '+ 6 Tons', pct: '+2.1%', trend: 'up',   icon: <Package  size={16} className="text-info"      /> },
-//                                 { name: 'Sand',   delta: '- 2 Tons', pct: '-2.3%', trend: 'down', icon: <Droplets size={16} className="text-warning"   /> },
-//                                 { name: 'Gravel', delta: '+ 8 Tons', pct: '+3.1%', trend: 'up',   icon: <Info     size={16} className="text-secondary" /> },
-//                             ].map((item, i) => (
-//                                 <div key={i} className="d-flex justify-content-between align-items-center p-2 rounded-3">
-//                                     <div className="d-flex align-items-center gap-3">
-//                                         <div className="bg-light p-2 rounded-3">{item.icon}</div>
-//                                         <span className="fw-bold text-dark small">{item.name}</span>
-//                                     </div>
-//                                     <div className="text-end">
-//                                         <span className="small me-2 text-dark">{item.delta}</span>
-//                                         <span className={`small fw-bold px-2 py-1 rounded-pill ${item.trend === 'up' ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger'}`}>
-//                                             {item.trend === 'up' ? <ArrowUpRight size={12} className="me-1" /> : <ArrowDownRight size={12} className="me-1" />}
-//                                             {item.pct}
-//                                         </span>
-//                                     </div>
-//                                 </div>
-//                             ))}
-//                         </div>
-//                     </div>
-
-//                     {/* Volumetric */}
-//                     <div className="card border-0 shadow-sm rounded-4 p-4 glass-card">
-//                         <h6 className="fw-bold text-secondary small mb-4 text-uppercase">
-//                             Volumetric Analysis <span className="text-dark">SAND</span>
-//                         </h6>
-//                         <div className="mb-4 text-center">
-//                             <div className="d-flex justify-content-center align-items-end gap-2 mb-2">
-//                                 <span className="text-danger fw-bold display-6 mb-0">-20 <small className="fs-6">Tons</small></span>
-//                                 <span className="badge bg-danger bg-opacity-10 text-danger rounded-pill mb-2">-7%</span>
-//                             </div>
-//                             <div className="px-3">
-//                                 <div className="progress position-relative mb-2 overflow-visible" style={{ height: 12, borderRadius: 10 }}>
-//                                     <div className="progress-bar bg-primary bg-opacity-20" style={{ width: '100%' }} />
-//                                     <div className="position-absolute top-50 translate-middle bg-warning border border-4 border-white rounded-circle shadow-sm"
-//                                         style={{ left: '85%', width: 24, height: 24 }} />
-//                                 </div>
-//                                 <div className="d-flex justify-content-between small fw-bold text-secondary">
-//                                     <span>Current 170 Ton</span>
-//                                     <span>Goal 190 Ton</span>
-//                                 </div>
-//                             </div>
-//                         </div>
-//                         <button className="btn btn-outline-primary btn-sm rounded-pill w-100 py-2 d-flex align-items-center justify-content-center gap-2">
-//                             <Maximize2 size={14} /> View full analysis
-//                         </button>
-//                     </div>
-//                 </div>
-
-//                 {/* Heatmap */}
-//                 <div className="col-12 col-xl-8">
-//                     <div className="card border-0 shadow-sm rounded-4 overflow-hidden glass-card">
-//                         <div className="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center">
-//                             <h6 className="fw-bold m-0 text-dark">Building A Timelapse Activity Grid</h6>
-//                             <div className="d-flex align-items-center gap-3">
-//                                 <span className="small text-muted">Less</span>
-//                                 <div className="d-flex gap-1">
-//                                     {['bg-light','bg-success opacity-25','bg-success opacity-50','bg-success'].map((cls, i) => (
-//                                         <div key={i} className={cls} style={{ width: 12, height: 12, borderRadius: 2 }} />
-//                                     ))}
-//                                 </div>
-//                                 <span className="small text-muted">More</span>
-//                             </div>
-//                         </div>
-//                         <div className="card-body p-4">
-//                             <div ref={heatmapRef} style={{ height: 180, width: '100%' }} />
-//                             <hr className="my-4 opacity-10" />
-//                             <div className="row g-4 align-items-center">
-//                                 <div className="col-md-6">
-//                                     <div className="d-flex align-items-center gap-2 mb-3">
-//                                         <span className="small fw-bold text-dark">Timeline Status</span>
-//                                         <div className="flex-grow-1 border-top opacity-10" />
-//                                         <span className="small text-muted">Apr 23, 2024</span>
-//                                     </div>
-//                                     <div className="vstack gap-2">
-//                                         <div className="d-flex justify-content-between">
-//                                             <span className="small text-muted">Expected Progress</span>
-//                                             <span className="small fw-bold text-primary">31 Floors (100%)</span>
-//                                         </div>
-//                                         <div className="d-flex justify-content-between">
-//                                             <span className="small text-muted">Current Achievement</span>
-//                                             <span className="small fw-bold text-success">28 Floors (90%)</span>
-//                                         </div>
-//                                     </div>
-//                                 </div>
-//                                 <div className="col-md-6 border-start ps-4">
-//                                     <div className="d-flex align-items-center gap-3">
-//                                         <div className="bg-success bg-opacity-10 p-3 rounded-circle text-success shadow-sm">
-//                                             <Box size={24} />
-//                                         </div>
-//                                         <div>
-//                                             <p className="m-0 small text-muted">Building Velocity</p>
-//                                             <h5 className="fw-bold m-0 text-dark">1 Floor / 6 Days</h5>
-//                                         </div>
-//                                     </div>
-//                                 </div>
-//                             </div>
-//                         </div>
-//                     </div>
-//                 </div>
-
-//                 {/* Drone & Environmental */}
-//                 <div className="col-12 col-xl-4">
-//                     <div className="row g-4">
-//                         <div className="col-12">
-//                             <div className="card border-0 shadow-sm rounded-4 p-4 glass-card h-100">
-//                                 <div className="d-flex justify-content-between align-items-center mb-4">
-//                                     <h6 className="fw-bold text-secondary small text-uppercase m-0">Drone Logs</h6>
-//                                     <span className="badge bg-primary bg-opacity-10 text-primary rounded-pill fw-normal">Live</span>
-//                                 </div>
-//                                 <div className="vstack gap-3">
-//                                     {[{ name: 'Flight HA-02', time: '10:45 AM - 10:55 AM' }, { name: 'Flight HA-07', time: '03:01 PM - 03:15 PM' }].map((f, i) => (
-//                                         <div key={i} className="d-flex align-items-center gap-3 p-3 rounded-4 bg-white bg-opacity-50 border border-white">
-//                                             <div className="bg-primary bg-opacity-10 p-2 rounded-3 text-primary"><Plane size={18} /></div>
-//                                             <div className="small flex-grow-1">
-//                                                 <p className="m-0 fw-bold text-dark">{f.name}</p>
-//                                                 <span className="text-muted">{f.time}</span>
-//                                             </div>
-//                                             <ChevronRight size={16} className="text-muted" />
-//                                         </div>
-//                                     ))}
-//                                 </div>
-//                             </div>
-//                         </div>
-//                         <div className="col-6">
-//                             <div className="card border-0 shadow-sm rounded-4 p-4 glass-card h-100 text-center">
-//                                 <CloudSun size={32} className="text-warning mx-auto mb-2" />
-//                                 <h3 className="fw-bold m-0 text-dark">33°C</h3>
-//                                 <p className="small text-muted mb-0">Partly Cloudy</p>
-//                             </div>
-//                         </div>
-//                         <div className="col-6">
-//                             <div className="card border-0 shadow-sm rounded-4 p-4 glass-card h-100 text-center">
-//                                 <div className="d-flex align-items-center justify-content-center gap-2 mb-2">
-//                                     <Wind size={24} className="text-info" />
-//                                     <span className="badge bg-success bg-opacity-10 text-success border-0 rounded-pill px-2" style={{ fontSize: 10 }}>Safe</span>
-//                                 </div>
-//                                 <h3 className="fw-bold m-0 text-dark">12 <small className="fs-6">m/s</small></h3>
-//                                 <p className="small text-muted mb-0">Moderate</p>
-//                             </div>
-//                         </div>
-//                     </div>
-//                 </div>
-
-//                 {/* AI Detected Milestones */}
-//                 <div className="col-12">
-//                     <div className="card border-0 shadow-sm rounded-4 p-4 glass-card">
-//                         <div className="row align-items-center">
-//                             <div className="col-lg-4">
-//                                 <div className="d-flex align-items-center gap-3 mb-4">
-//                                     <div className="bg-info bg-opacity-10 p-2 rounded-3 text-info"><Info size={20} /></div>
-//                                     <h6 className="fw-bold m-0">AI Detected Milestones</h6>
-//                                 </div>
-//                                 {missionLoading ? (
-//                                     <div className="text-muted small">Loading detections…</div>
-//                                 ) : topObjects.length === 0 ? (
-//                                     <div className="text-muted small">No detections yet</div>
-//                                 ) : (
-//                                     <div className="vstack gap-3">
-//                                         {topObjects.map(([className, count], i) => (
-//                                             <div key={i} className="d-flex justify-content-between align-items-center small">
-//                                                 <span className="text-secondary">
-//                                                     {CLASS_ICON_MAP[className] ?? defaultIcon}
-//                                                     <span style={{ textTransform: "capitalize" }}>{className}</span>
-//                                                 </span>
-//                                                 <span className="fw-bold px-2 py-1 bg-light rounded text-dark">
-//                                                     {String(count).padStart(2, "0")}
-//                                                 </span>
-//                                             </div>
-//                                         ))}
-//                                     </div>
-//                                 )}
-//                             </div>
-//                             <div className="col-lg-8 border-start ps-lg-5 mt-4 mt-lg-0">
-//                                 <div className="d-flex align-items-end gap-2 justify-content-between" style={{ height: 120 }}>
-//                                     {topObjects.length > 0
-//                                         ? topObjects.map(([, count], i) => {
-//                                             const max = topObjects[0][1];
-//                                             return (
-//                                                 <div key={i}
-//                                                     className="flex-grow-1 rounded-top"
-//                                                     title={topObjects[i][0]}
-//                                                     style={{
-//                                                         height:     `${Math.max(10, (count / max) * 100)}%`,
-//                                                         background: i % 3 === 0 ? 'var(--hydro-blue, #0d6efd)' : '#e2e8f0',
-//                                                         opacity:    0.85,
-//                                                         transition: "height 0.4s ease",
-//                                                     }}
-//                                                 />
-//                                             );
-//                                           })
-//                                         : Array.from({ length: 6 }).map((_, i) => (
-//                                             <div key={i} className="flex-grow-1 bg-light rounded-top" style={{ height: '30%' }} />
-//                                           ))
-//                                     }
-//                                 </div>
-//                                 <div className="d-flex justify-content-between mt-3" style={{ fontSize: 9 }}>
-//                                     {topObjects.map(([cls]) => (
-//                                         <span key={cls} className="text-muted" style={{ textTransform: "capitalize", fontSize: 9 }}>{cls}</span>
-//                                     ))}
-//                                 </div>
-//                             </div>
-//                         </div>
-//                     </div>
-//                 </div>
-
-//             </div>
-//         </div>
-//     );
-// };
-
-// export default MissionDashboard;
-
-import React, { useMemo } from 'react';
-import {
-    Box, Info, Droplets, Package, Plane, MapIcon,
-    Clock, Image, CheckCircle, AlertCircle, BarChart2,
-    Eye, Target, Layers, TrendingUp,
-} from 'lucide-react';
+import React, { useRef, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { MapIcon, Clock, CheckCircle, AlertCircle, X, ChevronRight } from 'lucide-react';
 import PlyView from '../../components/projects/PlyView';
 import { useGetMissionDetailsQuery } from '../../services/missions/missionService';
 
-// ── Class → icon ──────────────────────────────────────────────────────────────
-const CLASS_ICON_MAP = {
-    book:           <Package  size={14} />,
-    chair:          <Box      size={14} />,
-    kite:           <Plane    size={14} />,
-    keyboard:       <Box      size={14} />,
-    cup:            <Droplets size={14} />,
-    "dining table": <Box      size={14} />,
-    umbrella:       <Info     size={14} />,
-    bed:            <Box      size={14} />,
-    tv:             <Box      size={14} />,
-    person:         <Eye      size={14} />,
-    vase:           <Target   size={14} />,
-    bottle:         <Droplets size={14} />,
+// ─────────────────────────────────────────────────────────────────────────────
+// Colour system
+// ─────────────────────────────────────────────────────────────────────────────
+const CAT = {
+    person:{bg:"#eff6ff",border:"#bfdbfe",text:"#1d4ed8",dot:"#3b82f6"},
+    dog:{bg:"#eff6ff",border:"#bfdbfe",text:"#1d4ed8",dot:"#3b82f6"},
+    bird:{bg:"#eff6ff",border:"#bfdbfe",text:"#1d4ed8",dot:"#3b82f6"},
+    horse:{bg:"#eff6ff",border:"#bfdbfe",text:"#1d4ed8",dot:"#3b82f6"},
+    chair:{bg:"#fff7ed",border:"#fed7aa",text:"#c2410c",dot:"#f97316"},
+    "dining table":{bg:"#fff7ed",border:"#fed7aa",text:"#c2410c",dot:"#f97316"},
+    couch:{bg:"#fff7ed",border:"#fed7aa",text:"#c2410c",dot:"#f97316"},
+    bed:{bg:"#fff7ed",border:"#fed7aa",text:"#c2410c",dot:"#f97316"},
+    tv:{bg:"#f5f3ff",border:"#ddd6fe",text:"#6d28d9",dot:"#8b5cf6"},
+    keyboard:{bg:"#f5f3ff",border:"#ddd6fe",text:"#6d28d9",dot:"#8b5cf6"},
+    mouse:{bg:"#f5f3ff",border:"#ddd6fe",text:"#6d28d9",dot:"#8b5cf6"},
+    car:{bg:"#ecfdf5",border:"#a7f3d0",text:"#065f46",dot:"#10b981"},
+    book:{bg:"#f0fdf4",border:"#bbf7d0",text:"#14532d",dot:"#22c55e"},
+    kite:{bg:"#fdf4ff",border:"#f0abfc",text:"#7e22ce",dot:"#c026d3"},
+    banana:{bg:"#fefce8",border:"#fde68a",text:"#92400e",dot:"#f59e0b"},
 };
-const defaultIcon = <Info size={14} />;
+const DEF = {bg:"#f8fafc",border:"#cbd5e1",text:"#475569",dot:"#64748b"};
+const cat = cls => CAT[cls?.toLowerCase()] ?? DEF;
 
-// ── Confidence badge colour ───────────────────────────────────────────────────
-function confBadge(conf) {
-    if (conf >= 0.8) return { bg: "rgba(105,240,174,0.12)", color: "#2e7d52", border: "rgba(105,240,174,0.3)" };
-    if (conf >= 0.5) return { bg: "rgba(255,202,40,0.12)",  color: "#b45309", border: "rgba(255,202,40,0.3)"  };
-    return              { bg: "rgba(239,83,80,0.12)",   color: "#b91c1c", border: "rgba(239,83,80,0.3)"   };
-}
+function confCol(c){ return c>=0.8?"#16a34a":c>=0.5?"#d97706":"#dc2626"; }
+function confBg(c){  return c>=0.8?"rgba(22,163,74,0.1)":c>=0.5?"rgba(217,119,6,0.1)":"rgba(220,38,38,0.1)"; }
+const fmt = (n) => typeof n==="number" ? n.toFixed(2) : "—";
 
-// ── Small stat card ───────────────────────────────────────────────────────────
-function StatCard({ icon, label, value, sub, accent = "#0d6efd" }) {
+// ─────────────────────────────────────────────────────────────────────────────
+// KPI Card
+// ─────────────────────────────────────────────────────────────────────────────
+function KpiCard({ value, label, sub, icon, color="#f57c00" }) {
     return (
-        <div className="card border-0 shadow-sm rounded-4 p-4 glass-card h-100">
-            <div className="d-flex align-items-center gap-3 mb-3">
-                <div style={{ background: `${accent}18`, color: accent, padding: 10, borderRadius: 10 }}>
-                    {icon}
-                </div>
-                <span className="small fw-semibold text-secondary text-uppercase" style={{ letterSpacing: "0.05em" }}>
-                    {label}
-                </span>
+        <div style={{
+            background:"#fff", borderRadius:14, padding:"18px 20px",
+            border:"1px solid #f1f5f9", boxShadow:"0 1px 4px rgba(0,0,0,0.05)",
+        }}>
+            <div style={{ display:"flex", alignItems:"center",
+                justifyContent:"space-between", marginBottom:8 }}>
+                <span style={{ fontSize:10, fontWeight:700, color:"#94a3b8",
+                    letterSpacing:"0.09em", textTransform:"uppercase" }}>{label}</span>
+                <div style={{ background:`${color}14`, color,
+                    borderRadius:8, padding:"5px 6px",
+                    display:"flex", alignItems:"center" }}>{icon}</div>
             </div>
-            <div className="fw-bold" style={{ fontSize: 28, color: "#1a1a2e", lineHeight: 1 }}>{value}</div>
-            {sub && <div className="small text-muted mt-1">{sub}</div>}
+            <div style={{ fontSize:32, fontWeight:800, color:"#0f172a", lineHeight:1 }}>{value}</div>
+            {sub && <div style={{ fontSize:11, color:"#94a3b8", marginTop:4 }}>{sub}</div>}
         </div>
     );
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-const MissionDashboard = () => {
-    const leftPlyRef  = useRef(null);
-    const { projectID } = useParams();
-
-    const { data: missionData, isLoading } = useGetMissionDetailsQuery(projectID, { skip: !projectID });
-
-    const mission = missionData?.result;
-
-    // ── Raw milestones (all detections across frames) ────────────────────────
-    const rawCounts   = mission?.AIDetectedMilestones?.Object ?? {};
-
-    // ── Unique milestones (server-computed, one per physical object) ──────────
-    const uniqueCounts = useMemo(() => {
-        if (mission?.uniqueMilestones?.Object) return mission.uniqueMilestones.Object;
-        // Fallback: derive from uniqueDetections array
-        if (mission?.uniqueDetections?.length) {
-            const c = {};
-            for (const d of mission.uniqueDetections) c[d.class] = (c[d.class]||0)+1;
-            return c;
-        }
-        return rawCounts;
-    }, [mission, rawCounts]);
-
-    // ── Top objects sorted by unique count ────────────────────────────────────
-    const topObjects = Object.entries(uniqueCounts).sort(([,a],[,b]) => b - a);
-
-    // ── Per-file stats ────────────────────────────────────────────────────────
-    const missionFiles = mission?.missionFiles ?? [];
-    const totalImages  = missionFiles.length;
-    const imagesWithDetections = missionFiles.filter(f => (f.detections||[]).length > 0).length;
-    const imagesNoDetection    = totalImages - imagesWithDetections;
-
-    // ── Best confidence per class (from uniqueDetections) ────────────────────
-    const bestConf = useMemo(() => {
-        const map = {};
-        for (const d of (mission?.uniqueDetections || [])) {
-            if (!map[d.class] || d.confidence > map[d.class]) map[d.class] = d.confidence;
-        }
-        return map;
-    }, [mission]);
-
-    // ── Total detections before dedup ─────────────────────────────────────────
-    const totalRawDetections = Object.values(rawCounts).reduce((s,v) => s+v, 0);
-    const totalUniqueObjects = topObjects.length;
-
-    // ── Deduplification rate ──────────────────────────────────────────────────
-    const dedupRate = totalRawDetections > 0
-        ? Math.round((1 - totalUniqueObjects / totalRawDetections) * 100)
-        : 0;
-
-    // ── Avg confidence ────────────────────────────────────────────────────────
-    const avgConf = useMemo(() => {
-        const vals = Object.values(bestConf);
-        if (!vals.length) return 0;
-        return (vals.reduce((s,v) => s+v, 0) / vals.length * 100).toFixed(1);
-    }, [bestConf]);
-
-    // ── Upload timestamp ──────────────────────────────────────────────────────
-    const uploadedAt = missionFiles[0]?.uploadedAt
-        ? new Date(missionFiles[0].uploadedAt).toLocaleString()
-        : "—";
-
-    if (isLoading) {
-        return (
-            <div className="d-flex align-items-center justify-content-center" style={{ height: "60vh" }}>
-                <div className="text-center text-muted">
-                    <div className="spinner-border text-primary mb-3" />
-                    <div>Loading YOLO results…</div>
-                </div>
-            </div>
-        );
-    }
+// Top-down spatial map SVG
+// ─────────────────────────────────────────────────────────────────────────────
+function SpatialMap({ spatialObjects, activeId, onSelect }) {
+    const objs = spatialObjects.filter(o=>o.estimatedPosition);
+    const W=400, H=200, pad=24;
+    if (!objs.length) return (
+        <div style={{ height:200, display:"flex", alignItems:"center",
+            justifyContent:"center", color:"#94a3b8", fontSize:12 }}>
+            3D positions unavailable — cameras.json was not found during processing
+        </div>
+    );
+    const xs=[...objs.map(o=>o.estimatedPosition.x)];
+    const zs=[...objs.map(o=>o.estimatedPosition.z)];
+    const [minX,maxX]=[Math.min(...xs), Math.max(...xs)||1];
+    const [minZ,maxZ]=[Math.min(...zs), Math.max(...zs)||1];
+    const toSvg=(x,z)=>[
+        pad+((x-minX)/(maxX-minX||1))*(W-pad*2),
+        pad+((z-minZ)/(maxZ-minZ||1))*(H-pad*2),
+    ];
 
     return (
-        <div className="container-fluid pb-4">
+        <div>
+            <div style={{ fontSize:9, color:"#94a3b8", marginBottom:6,
+                letterSpacing:"0.07em", fontWeight:700 }}>
+                TOP-DOWN · ESTIMATED OBJECT POSITIONS
+            </div>
+            <svg width="100%" viewBox={`0 0 ${W} ${H}`} style={{
+                borderRadius:10,
+                background:"linear-gradient(135deg,#f8fafc,#f1f5f9)",
+            }}>
+                {[0.25,0.5,0.75].map(t=>(
+                    <g key={t}>
+                        <line x1={pad+t*(W-pad*2)} y1={pad} x2={pad+t*(W-pad*2)} y2={H-pad}
+                            stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3"/>
+                        <line x1={pad} y1={pad+t*(H-pad*2)} x2={W-pad} y2={pad+t*(H-pad*2)}
+                            stroke="#e2e8f0" strokeWidth="1" strokeDasharray="3 3"/>
+                    </g>
+                ))}
+                {objs.map(obj=>{
+                    const [cx,cy]=toSvg(obj.estimatedPosition.x, obj.estimatedPosition.z);
+                    const c=cat(obj.class).dot;
+                    const r=5+Math.min(obj.seenFromCount,8)*0.7;
+                    const active=obj.id===activeId;
+                    return (
+                        <g key={obj.id} onClick={()=>onSelect(obj)}
+                            style={{ cursor:"pointer" }}>
+                            <circle cx={cx} cy={cy} r={r+5} fill={c} opacity={active?0.3:0.1}/>
+                            <circle cx={cx} cy={cy} r={r}
+                                fill={c} opacity={active?1:0.8}
+                                stroke={active?"white":"none"} strokeWidth={active?1.5:0}/>
+                            <text x={cx} y={cy+r+9} textAnchor="middle"
+                                fontSize="7" fill="#64748b" fontWeight="600">
+                                {obj.class.slice(0,6)}
+                            </text>
+                        </g>
+                    );
+                })}
+            </svg>
+        </div>
+    );
+}
 
-            {/* Header */}
-            <div className="d-flex justify-content-between align-items-center mb-4">
-                <div className="d-flex align-items-center gap-3">
-                    <div className="bg-primary bg-opacity-10 p-2 rounded-3 text-primary">
-                        <MapIcon size={24} />
+// ─────────────────────────────────────────────────────────────────────────────
+// Field Note Card
+// ─────────────────────────────────────────────────────────────────────────────
+function FieldNoteCard({ obj, missionId, active, onClick }) {
+    const c = cat(obj.class);
+    const p = obj.estimatedPosition;
+    return (
+        <div onClick={onClick} style={{
+            background:active?c.bg:"#fff",
+            borderRadius:12, padding:"12px 14px",
+            border:`1px solid ${active?c.border:"#f1f5f9"}`,
+            cursor:"pointer", transition:"all 0.15s",
+            boxShadow: active?"0 2px 10px rgba(0,0,0,0.08)":"0 1px 3px rgba(0,0,0,0.04)",
+        }}>
+            <div style={{ display:"flex", gap:10, alignItems:"flex-start" }}>
+                {/* Pin icon */}
+                <div style={{
+                    width:32, height:32, borderRadius:9,
+                    background:`${c.dot}18`, border:`1px solid ${c.dot}33`,
+                    display:"flex", alignItems:"center", justifyContent:"center",
+                    flexShrink:0,
+                }}>
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                        fill={c.dot} stroke={c.dot} strokeWidth="0.5">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="2.5" fill="white"/>
+                    </svg>
+                </div>
+
+                <div style={{ flex:1, minWidth:0 }}>
+                    {/* Class + confidence */}
+                    <div style={{ display:"flex", justifyContent:"space-between",
+                        alignItems:"center", marginBottom:3 }}>
+                        <span style={{
+                            textTransform:"capitalize", fontSize:13,
+                            fontWeight:700, color:"#0f172a",
+                        }}>{obj.class}</span>
+                        <span style={{
+                            background:confBg(obj.confidence),
+                            color:confCol(obj.confidence),
+                            border:`1px solid ${confCol(obj.confidence)}30`,
+                            borderRadius:20, padding:"1px 8px",
+                            fontSize:10, fontWeight:700, flexShrink:0,
+                        }}>
+                            {(obj.confidence*100).toFixed(1)}%
+                        </span>
+                    </div>
+
+                    {/* Object ID + frame count */}
+                    <div style={{ display:"flex", gap:8, marginBottom:4 }}>
+                        <span style={{
+                            background:c.bg, color:c.text, border:`1px solid ${c.border}`,
+                            borderRadius:10, padding:"1px 7px", fontSize:9, fontWeight:700,
+                        }}>{obj.id}</span>
+                        <span style={{ fontSize:10, color:"#94a3b8" }}>
+                            👁 {obj.seenFromCount} frame{obj.seenFromCount!==1?"s":""}
+                        </span>
+                    </div>
+
+                    {/* 3D coordinates */}
+                    {p ? (
+                        <div style={{
+                            background:"rgba(0,0,0,0.03)", borderRadius:7,
+                            padding:"5px 8px", fontSize:9,
+                            color:"#64748b", fontFamily:"monospace",
+                        }}>
+                            x:{fmt(p.x)} · y:{fmt(p.y)} · z:{fmt(p.z)}
+                        </div>
+                    ) : (
+                        <div style={{ fontSize:9, color:"#94a3b8" }}>
+                            📷 {obj.representativeFrame}
+                        </div>
+                    )}
+                </div>
+
+                <ChevronRight size={14} color={active?c.dot:"#cbd5e1"}
+                    style={{ flexShrink:0, marginTop:8 }}/>
+            </div>
+        </div>
+    );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Main Dashboard
+// ─────────────────────────────────────────────────────────────────────────────
+const MissionDashboard = () => {
+    const plyRef        = useRef(null);
+    const { projectID } = useParams();
+    const [filterClass, setFilterClass] = useState(null);
+    const [activeTab,   setActiveTab]   = useState("fieldnotes");
+    const [activeNoteId,setActiveNoteId]= useState(null);
+
+    const { data, isLoading } = useGetMissionDetailsQuery(projectID, { skip: !projectID });
+    const mission = data?.result;
+
+    const spatialObjects = mission?.spatialObjects ?? [];
+    const objectSummary  = mission?.objectSummary  ?? {};
+    const stats          = mission?.pipelineStats   ?? {};
+    const missionFiles   = mission?.missionFiles    ?? [];
+    const repFiles       = missionFiles.filter(f=>(f.detections||[]).length>0);
+
+    const uploadedAt = missionFiles[0]?.uploadedAt
+        ? new Date(missionFiles[0].uploadedAt).toLocaleString("en-GB",{
+            day:"2-digit",month:"2-digit",year:"numeric",
+            hour:"2-digit",minute:"2-digit",second:"2-digit"})
+        : "—";
+
+    const allClasses = useMemo(()=>
+        [...new Set(spatialObjects.map(o=>o.class))].sort(),
+    [spatialObjects]);
+
+    const filtered = filterClass
+        ? spatialObjects.filter(o=>o.class===filterClass)
+        : spatialObjects;
+
+    const totalInstances = Object.values(objectSummary).reduce((s,v)=>s+v,0);
+    const avgConf = spatialObjects.length
+        ? (spatialObjects.reduce((s,o)=>s+o.confidence,0)/spatialObjects.length*100).toFixed(1)
+        : 0;
+    const dedupRate = stats.rawDetections>0
+        ? Math.round((1-spatialObjects.length/stats.rawDetections)*100)
+        : 0;
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // handleNoteActivate
+    //
+    // BUG FIX: The old code called `plyRef.current?.flyToObject(...)` but
+    // PlyView's useImperativeHandle only exposed `forceResize` and `syncingRef`.
+    // `flyToObject` did not exist on the ref, so the call silently did nothing
+    // and the 3D camera never moved.
+    //
+    // FIX: PlyView now exposes `flyToObject` which:
+    //   1. Accepts raw COLMAP coordinates
+    //   2. Applies gsToWorld() internally (same transform used for 3D pins)
+    //   3. Animates the camera to a third-person view of the object
+    // ─────────────────────────────────────────────────────────────────────────
+    const handleNoteActivate = (obj) => {
+        setActiveNoteId(obj.id);
+        if (obj.estimatedPosition && plyRef.current?.flyToObject) {
+            plyRef.current.flyToObject(obj.estimatedPosition);
+        }
+    };
+
+    if (isLoading) return (
+        <div style={{ display:"flex", alignItems:"center", justifyContent:"center", height:"60vh" }}>
+            <div style={{ textAlign:"center" }}>
+                <div className="spinner-border text-primary mb-3"/>
+                <div style={{ color:"#64748b" }}>Loading…</div>
+            </div>
+        </div>
+    );
+
+    return (
+        <div style={{ padding:"24px 28px", background:"#f8fafc", minHeight:"100vh" }}>
+
+            {/* ── Header ────────────────────────────────────────────────────── */}
+            <div style={{ display:"flex", justifyContent:"space-between",
+                alignItems:"center", marginBottom:20 }}>
+                <div style={{ display:"flex", alignItems:"center", gap:14 }}>
+                    <div style={{ background:"#fff", border:"1px solid #e2e8f0",
+                        borderRadius:12, padding:"10px", color:"#f57c00",
+                        boxShadow:"0 1px 3px rgba(0,0,0,0.07)" }}>
+                        <MapIcon size={22}/>
                     </div>
                     <div>
-                        <h4 className="fw-bold m-0" style={{ color: "#1a1a2e" }}>
-                            {mission?.name ?? "Mission"}{" "}
-                            <span className="text-muted fw-normal">DASHBOARD</span>
+                        <h4 style={{ margin:0, fontWeight:800, color:"#0f172a", fontSize:20 }}>
+                            {mission?.name ?? "Mission"}
+                            <span style={{ color:"#94a3b8", fontWeight:400,
+                                fontSize:15, marginLeft:8 }}>DASHBOARD</span>
                         </h4>
-                        <div className="small text-muted d-flex align-items-center gap-2 mt-1">
-                            <Clock size={12} /> Uploaded: {uploadedAt}
+                        <div style={{ display:"flex", alignItems:"center", gap:6,
+                            fontSize:12, color:"#94a3b8", marginTop:2 }}>
+                            <Clock size={11}/> {uploadedAt}
                         </div>
                     </div>
                 </div>
-                {/* Processing status pill */}
-                {totalUniqueObjects > 0 ? (
-                    <span className="badge rounded-pill px-3 py-2 d-flex align-items-center gap-2"
-                        style={{ background: "rgba(34,197,94,0.12)", color: "#15803d", fontSize: 12 }}>
-                        <CheckCircle size={13} /> YOLO Complete
-                    </span>
-                ) : (
-                    <span className="badge rounded-pill px-3 py-2 d-flex align-items-center gap-2"
-                        style={{ background: "rgba(234,179,8,0.12)", color: "#92400e", fontSize: 12 }}>
-                        <AlertCircle size={13} /> Processing…
-                    </span>
-                )}
+                {spatialObjects.length>0
+                    ? <div style={{ display:"flex", alignItems:"center", gap:6,
+                          background:"#f0fdf4", color:"#15803d",
+                          border:"1px solid #bbf7d0", borderRadius:20,
+                          padding:"6px 14px", fontSize:12, fontWeight:600 }}>
+                        <CheckCircle size={13}/> YOLO Complete
+                      </div>
+                    : <div style={{ display:"flex", alignItems:"center", gap:6,
+                          background:"#fffbeb", color:"#92400e",
+                          border:"1px solid #fde68a", borderRadius:20,
+                          padding:"6px 14px", fontSize:12, fontWeight:600 }}>
+                        <AlertCircle size={13}/> Processing…
+                      </div>
+                }
             </div>
 
-            <div className="row g-4">
+            {/* ── KPIs ─────────────────────────────────────────────────────── */}
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)",
+                gap:14, marginBottom:20 }}>
+                <KpiCard value={stats.totalImages??missionFiles.length}
+                    label="Total Frames"
+                    sub={`${repFiles.length} representative frames`}
+                    icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>}
+                    color="#3b82f6"/>
+                <KpiCard value={totalInstances}
+                    label="Unique Objects"
+                    sub="spatial instances detected"
+                    icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>}
+                    color="#f57c00"/>
+                <KpiCard value={`${avgConf}%`}
+                    label="Avg Confidence"
+                    sub="across unique objects"
+                    icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>}
+                    color="#10b981"/>
+                <KpiCard value={`${dedupRate}%`}
+                    label="Dedup Rate"
+                    sub={`${stats.rawDetections??0} raw → ${totalInstances} unique`}
+                    icon={<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="20 6 9 17 4 12"/></svg>}
+                    color="#8b5cf6"/>
+            </div>
 
-                {/* ── 3-D Splat ──────────────────────────────────────────────── */}
-                <div className="col-12 col-xl-8">
-                    <div className="card border-0 shadow-sm h-100 glass-card">
-                        <div className="p-1">
-                            {projectID && (
-                                <PlyView
-                                    plyurl={projectID}
-                                    ref={leftPlyRef}
-                                    height="560px"
-                                />
-                            )}
-                        </div>
-                    </div>
+            {/* ── Main layout: splat + right panel ─────────────────────────── */}
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 360px",
+                gap:18, marginBottom:20 }}>
+
+                {/* 3D Splat */}
+                <div style={{ background:"#fff", borderRadius:16, overflow:"hidden",
+                    border:"1px solid #e2e8f0",
+                    boxShadow:"0 1px 4px rgba(0,0,0,0.05)" }}>
+                    {projectID && (
+                        <PlyView plyurl={projectID} ref={plyRef} height="520px"/>
+                    )}
                 </div>
 
-                {/* ── Summary stat cards ─────────────────────────────────────── */}
-                <div className="col-12 col-xl-4">
-                    <div className="row g-3 h-100">
-                        <div className="col-6">
-                            <StatCard
-                                icon={<Image size={20} />}
-                                label="Total Images"
-                                value={totalImages}
-                                sub={`${imagesWithDetections} with detections`}
-                                accent="#0d6efd"
-                            />
-                        </div>
-                        <div className="col-6">
-                            <StatCard
-                                icon={<Target size={20} />}
-                                label="Unique Objects"
-                                value={totalUniqueObjects}
-                                sub="after deduplication"
-                                accent="#f57c00"
-                            />
-                        </div>
-                        <div className="col-6">
-                            <StatCard
-                                icon={<Layers size={20} />}
-                                label="Raw Detections"
-                                value={totalRawDetections}
-                                sub="before dedup"
-                                accent="#7c3aed"
-                            />
-                        </div>
-                        <div className="col-6">
-                            <StatCard
-                                icon={<TrendingUp size={20} />}
-                                label="Dedup Rate"
-                                value={`${dedupRate}%`}
-                                sub="duplicates removed"
-                                accent="#0891b2"
-                            />
-                        </div>
-                        <div className="col-6">
-                            <StatCard
-                                icon={<BarChart2 size={20} />}
-                                label="Avg Confidence"
-                                value={`${avgConf}%`}
-                                sub="across unique objects"
-                                accent="#059669"
-                            />
-                        </div>
-                        <div className="col-6">
-                            <StatCard
-                                icon={<AlertCircle size={20} />}
-                                label="No Detection"
-                                value={imagesNoDetection}
-                                sub="frames skipped"
-                                accent="#dc2626"
-                            />
-                        </div>
+                {/* Right: spatial map + class bars */}
+                <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
+                    <div style={{ background:"#fff", borderRadius:14, padding:"16px 18px",
+                        border:"1px solid #e2e8f0",
+                        boxShadow:"0 1px 4px rgba(0,0,0,0.05)" }}>
+                        <div style={{ fontSize:10, fontWeight:700, color:"#94a3b8",
+                            letterSpacing:"0.08em", marginBottom:10 }}>SPATIAL MAP</div>
+                        <SpatialMap spatialObjects={spatialObjects}
+                            activeId={activeNoteId}
+                            onSelect={obj=>{
+                                setActiveNoteId(obj.id);
+                                handleNoteActivate(obj);
+                            }}/>
                     </div>
-                </div>
 
-                {/* ── Detected Objects Detail Table ──────────────────────────── */}
-                <div className="col-12">
-                    <div className="card border-0 shadow-sm rounded-4 p-4 glass-card">
-                        <div className="d-flex align-items-center gap-3 mb-4">
-                            <div className="bg-warning bg-opacity-10 p-2 rounded-3 text-warning">
-                                <Target size={20} />
-                            </div>
-                            <div>
-                                <h6 className="fw-bold m-0" style={{ color: "#1a1a2e" }}>
-                                    AI Detected Objects
-                                </h6>
-                                <div className="small text-muted">
-                                    {totalUniqueObjects} unique physical objects · deduplicated from {totalRawDetections} raw YOLO detections
-                                </div>
-                            </div>
-                        </div>
-
-                        {topObjects.length === 0 ? (
-                            <div className="text-center text-muted py-5">
-                                <Target size={40} className="mb-3 opacity-25" />
-                                <div>No detections yet. YOLO is still processing…</div>
-                            </div>
-                        ) : (
-                            <div className="row g-3">
-                                {topObjects.map(([cls, count], i) => {
-                                    const conf   = bestConf[cls] ?? 0;
-                                    const badge  = confBadge(conf);
-                                    const pct    = topObjects[0][1] > 0 ? (count / topObjects[0][1]) * 100 : 0;
-                                    const rawCnt = rawCounts[cls] ?? count;
-                                    const icon   = CLASS_ICON_MAP[cls] ?? defaultIcon;
-
+                    <div style={{ background:"#fff", borderRadius:14, padding:"16px 18px",
+                        border:"1px solid #e2e8f0",
+                        boxShadow:"0 1px 4px rgba(0,0,0,0.05)", flex:1,
+                        overflow:"hidden" }}>
+                        <div style={{ fontSize:10, fontWeight:700, color:"#94a3b8",
+                            letterSpacing:"0.08em", marginBottom:10 }}>
+                            CLASS DISTRIBUTION</div>
+                        <div style={{ overflowY:"auto", maxHeight:220 }}>
+                            {Object.entries(objectSummary)
+                                .sort(([,a],[,b])=>b-a)
+                                .map(([cls,count])=>{
+                                    const maxCount=Math.max(...Object.values(objectSummary));
+                                    const c=cat(cls);
                                     return (
-                                        <div key={cls} className="col-12 col-md-6 col-xl-4">
-                                            <div className="rounded-4 p-3 h-100" style={{
-                                                background: "rgba(248,250,252,0.8)",
-                                                border: "1px solid rgba(0,0,0,0.06)",
-                                                transition: "box-shadow 0.2s",
-                                            }}>
-                                                {/* Row 1: icon + class name + confidence */}
-                                                <div className="d-flex justify-content-between align-items-start mb-2">
-                                                    <div className="d-flex align-items-center gap-2">
-                                                        <div style={{
-                                                            background: "#f0f4ff", color: "#3b5bdb",
-                                                            padding: "6px", borderRadius: 8,
-                                                        }}>{icon}</div>
-                                                        <span className="fw-bold" style={{
-                                                            textTransform: "capitalize",
-                                                            fontSize: 14, color: "#1a1a2e"
-                                                        }}>{cls}</span>
-                                                    </div>
-                                                    {conf > 0 && (
-                                                        <span style={{
-                                                            background: badge.bg, color: badge.color,
-                                                            border: `1px solid ${badge.border}`,
-                                                            borderRadius: 20, padding: "2px 10px",
-                                                            fontSize: 11, fontWeight: 700,
-                                                        }}>
-                                                            {(conf * 100).toFixed(1)}%
-                                                        </span>
-                                                    )}
-                                                </div>
-
-                                                {/* Row 2: unique count + raw count */}
-                                                <div className="d-flex align-items-end gap-2 mb-2">
-                                                    <span style={{ fontSize: 26, fontWeight: 800, color: "#f57c00", lineHeight: 1 }}>
-                                                        {count}
-                                                    </span>
-                                                    <span className="small text-muted mb-1">
-                                                        unique &nbsp;·&nbsp; {rawCnt} raw
+                                        <div key={cls} style={{
+                                            display:"flex", alignItems:"center", gap:8,
+                                            padding:"5px 0",
+                                            borderBottom:"1px solid #f8fafc",
+                                            cursor:"pointer",
+                                        }}
+                                            onClick={()=>setFilterClass(filterClass===cls?null:cls)}
+                                        >
+                                            <div style={{ width:7, height:7, borderRadius:"50%",
+                                                background:c.dot, flexShrink:0 }}/>
+                                            <div style={{ flex:1, minWidth:0 }}>
+                                                <div style={{ display:"flex",
+                                                    justifyContent:"space-between",
+                                                    marginBottom:3 }}>
+                                                    <span style={{ textTransform:"capitalize",
+                                                        fontSize:11, fontWeight:600,
+                                                        color:"#0f172a" }}>{cls}</span>
+                                                    <span style={{ fontSize:10,
+                                                        color:"#64748b" }}>
+                                                        {count}×
                                                     </span>
                                                 </div>
-
-                                                {/* Row 3: progress bar */}
-                                                <div style={{ height: 5, background: "#e9ecef", borderRadius: 10, overflow: "hidden" }}>
-                                                    <div style={{
-                                                        height: "100%", borderRadius: 10,
-                                                        background: `linear-gradient(90deg, #f57c00, #ffb74d)`,
-                                                        width: `${pct}%`,
-                                                        transition: "width 0.6s ease",
-                                                    }} />
-                                                </div>
-
-                                                {/* Row 4: camera count */}
-                                                <div className="small text-muted mt-2">
-                                                    detected in {missionFiles.filter(f=>(f.detections||[]).some(d=>d.class===cls)).length} frame{missionFiles.filter(f=>(f.detections||[]).some(d=>d.class===cls)).length!==1?"s":""}
+                                                <div style={{ height:3, background:"#f1f5f9",
+                                                    borderRadius:10, overflow:"hidden" }}>
+                                                    <div style={{ height:"100%",
+                                                        borderRadius:10, background:c.dot,
+                                                        width:`${(count/maxCount)*100}%` }}/>
                                                 </div>
                                             </div>
                                         </div>
                                     );
-                                })}
-                            </div>
-                        )}
+                                })
+                            }
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                {/* ── Per-image detection breakdown ──────────────────────────── */}
-                <div className="col-12">
-                    <div className="card border-0 shadow-sm rounded-4 p-4 glass-card">
-                        <div className="d-flex align-items-center gap-3 mb-4">
-                            <div className="bg-info bg-opacity-10 p-2 rounded-3 text-info">
-                                <Image size={20} />
-                            </div>
-                            <div>
-                                <h6 className="fw-bold m-0" style={{ color: "#1a1a2e" }}>
-                                    Image Detection Breakdown
-                                </h6>
-                                <div className="small text-muted">
-                                    Only representative frames (orange frustums) shown
-                                </div>
-                            </div>
+            {/* ── Tabs ──────────────────────────────────────────────────────── */}
+            <div style={{ background:"#fff", borderRadius:16,
+                border:"1px solid #e2e8f0",
+                boxShadow:"0 1px 4px rgba(0,0,0,0.05)", overflow:"hidden" }}>
+
+                {/* Tab bar */}
+                <div style={{ display:"flex", alignItems:"center",
+                    justifyContent:"space-between",
+                    padding:"12px 18px", borderBottom:"1px solid #f1f5f9", gap:12 }}>
+                    <div style={{ display:"flex", gap:4 }}>
+                        {[
+                            { id:"fieldnotes", label:`Field Notes (${filtered.length})` },
+                            { id:"frames",     label:`Detection Frames (${repFiles.length})` },
+                        ].map(tab=>(
+                            <button key={tab.id} onClick={()=>setActiveTab(tab.id)} style={{
+                                background:activeTab===tab.id?"#f57c00":"transparent",
+                                color:activeTab===tab.id?"#fff":"#64748b",
+                                border:"none", borderRadius:8, padding:"7px 16px",
+                                fontSize:13, fontWeight:600, cursor:"pointer",
+                                transition:"all 0.15s",
+                            }}>{tab.label}</button>
+                        ))}
+                    </div>
+
+                    {activeTab==="fieldnotes" && (
+                        <div style={{ display:"flex", flexWrap:"wrap", gap:5,
+                            flex:1, justifyContent:"flex-end" }}>
+                            {filterClass && (
+                                <button onClick={()=>setFilterClass(null)} style={{
+                                    display:"flex", alignItems:"center", gap:4,
+                                    background:"#fef2e8", color:"#f57c00",
+                                    border:"1px solid #fed7aa",
+                                    borderRadius:20, padding:"3px 10px",
+                                    fontSize:11, fontWeight:600, cursor:"pointer",
+                                }}>
+                                    <X size={10}/> Clear
+                                </button>
+                            )}
+                            {allClasses.map(cls=>{
+                                const c=cat(cls);
+                                const active=filterClass===cls;
+                                return (
+                                    <button key={cls}
+                                        onClick={()=>setFilterClass(active?null:cls)}
+                                        style={{
+                                            background:active?c.dot:c.bg,
+                                            color:active?"#fff":c.text,
+                                            border:`1px solid ${active?c.dot:c.border}`,
+                                            borderRadius:20, padding:"3px 10px",
+                                            fontSize:11, fontWeight:600,
+                                            cursor:"pointer",
+                                            textTransform:"capitalize",
+                                            transition:"all 0.15s",
+                                        }}>
+                                        {cls}
+                                        <span style={{ marginLeft:4, opacity:0.7 }}>
+                                            {objectSummary[cls]??1}
+                                        </span>
+                                    </button>
+                                );
+                            })}
                         </div>
+                    )}
+                </div>
 
-                        <div style={{ overflowX: "auto" }}>
-                            <table className="table table-hover align-middle mb-0" style={{ fontSize: 13, minWidth: 600 }}>
+                {/* Tab content */}
+                <div style={{ padding:18 }}>
+
+                    {/* ── Field Notes ───────────────────────────────────────── */}
+                    {activeTab==="fieldnotes" && (
+                        filtered.length===0
+                            ? <div style={{ textAlign:"center", color:"#94a3b8",
+                                  padding:"40px 0", fontSize:14 }}>
+                                No detections yet — YOLO pipeline still running
+                              </div>
+                            : <div style={{
+                                display:"grid",
+                                gridTemplateColumns:"repeat(auto-fill, minmax(260px,1fr))",
+                                gap:10,
+                              }}>
+                                {[...filtered]
+                                    .sort((a,b)=>b.confidence-a.confidence)
+                                    .map(obj=>(
+                                        <FieldNoteCard
+                                            key={obj.id}
+                                            obj={obj}
+                                            missionId={mission?._id?.$oid ?? projectID}
+                                            active={obj.id===activeNoteId}
+                                            onClick={()=>handleNoteActivate(obj)}
+                                        />
+                                    ))
+                                }
+                              </div>
+                    )}
+
+                    {/* ── Detection Frames table ────────────────────────────── */}
+                    {activeTab==="frames" && (
+                        <div style={{ overflowX:"auto" }}>
+                            <table style={{ width:"100%", borderCollapse:"collapse", fontSize:13 }}>
                                 <thead>
-                                    <tr style={{ background: "rgba(248,250,252,0.9)" }}>
-                                        <th className="fw-semibold text-secondary border-0 py-2" style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em" }}>Image</th>
-                                        <th className="fw-semibold text-secondary border-0 py-2" style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em" }}>Objects Detected</th>
-                                        <th className="fw-semibold text-secondary border-0 py-2" style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em" }}>Best Confidence</th>
-                                        <th className="fw-semibold text-secondary border-0 py-2" style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: "0.05em" }}>Uploaded</th>
+                                    <tr style={{ borderBottom:"2px solid #f1f5f9" }}>
+                                        {["Image","Objects Detected","Best Confidence","Uploaded"]
+                                            .map(h=>(
+                                                <th key={h} style={{ textAlign:"left",
+                                                    padding:"8px 12px", fontSize:10,
+                                                    fontWeight:700, color:"#94a3b8",
+                                                    letterSpacing:"0.07em",
+                                                    textTransform:"uppercase" }}>{h}</th>
+                                            ))}
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {missionFiles
-                                        .filter(f => (f.detections||[]).length > 0)
-                                        .sort((a,b) => (b.detections||[]).length - (a.detections||[]).length)
-                                        .map((file, i) => {
-                                            const dets   = file.detections || [];
-                                            const maxConf = Math.max(...dets.map(d=>d.confidence));
-                                            const badge  = confBadge(maxConf);
-                                            // Deduplicate classes for display
-                                            const uniqueClasses = [...new Set(dets.map(d=>d.class))];
+                                    {[...repFiles]
+                                        .sort((a,b)=>(b.detections||[]).length-(a.detections||[]).length)
+                                        .map((file,i)=>{
+                                            const dets=file.detections||[];
+                                            const maxConf=Math.max(...dets.map(d=>d.confidence));
+                                            const cls=[...new Set(dets.map(d=>d.class))];
                                             return (
-                                                <tr key={i} style={{ borderBottom: "1px solid rgba(0,0,0,0.04)" }}>
-                                                    <td className="py-2">
-                                                        <div className="d-flex align-items-center gap-2">
-                                                            <div style={{ width:8, height:8, borderRadius:"50%", background:"#f57c00", flexShrink:0 }} />
-                                                            <span className="fw-semibold" style={{ color:"#1a1a2e" }}>{file.fileName}</span>
+                                                <tr key={i}
+                                                    style={{ borderBottom:"1px solid #f8fafc" }}
+                                                    onMouseEnter={e=>e.currentTarget.style.background="#f8fafc"}
+                                                    onMouseLeave={e=>e.currentTarget.style.background=""}>
+                                                    <td style={{ padding:"9px 12px" }}>
+                                                        <div style={{ display:"flex",
+                                                            alignItems:"center", gap:8 }}>
+                                                            <div style={{ width:7, height:7,
+                                                                borderRadius:"50%",
+                                                                background:"#f57c00",
+                                                                flexShrink:0 }}/>
+                                                            <span style={{ fontWeight:600,
+                                                                color:"#0f172a" }}>
+                                                                {file.fileName}
+                                                            </span>
                                                         </div>
                                                     </td>
-                                                    <td className="py-2">
-                                                        <div className="d-flex flex-wrap gap-1">
-                                                            {uniqueClasses.map(cls => (
-                                                                <span key={cls} style={{
-                                                                    background:"rgba(13,110,253,0.08)", color:"#1a56db",
-                                                                    border:"1px solid rgba(13,110,253,0.18)",
-                                                                    borderRadius:20, padding:"1px 8px", fontSize:11,
-                                                                    textTransform:"capitalize"
-                                                                }}>{cls}</span>
-                                                            ))}
+                                                    <td style={{ padding:"9px 12px" }}>
+                                                        <div style={{ display:"flex",
+                                                            flexWrap:"wrap", gap:4 }}>
+                                                            {cls.map(c=>{
+                                                                const col=cat(c);
+                                                                return (
+                                                                    <span key={c} style={{
+                                                                        background:col.bg,
+                                                                        color:col.text,
+                                                                        border:`1px solid ${col.border}`,
+                                                                        borderRadius:20,
+                                                                        padding:"2px 9px",
+                                                                        fontSize:11, fontWeight:600,
+                                                                        textTransform:"capitalize",
+                                                                    }}>{c}</span>
+                                                                );
+                                                            })}
                                                         </div>
                                                     </td>
-                                                    <td className="py-2">
+                                                    <td style={{ padding:"9px 12px" }}>
                                                         <span style={{
-                                                            background:badge.bg, color:badge.color,
-                                                            border:`1px solid ${badge.border}`,
-                                                            borderRadius:20, padding:"2px 10px", fontSize:11, fontWeight:700
+                                                            background:confBg(maxConf),
+                                                            color:confCol(maxConf),
+                                                            border:`1px solid ${confCol(maxConf)}30`,
+                                                            borderRadius:20,
+                                                            padding:"3px 10px",
+                                                            fontSize:11, fontWeight:700,
                                                         }}>
                                                             {(maxConf*100).toFixed(1)}%
                                                         </span>
                                                     </td>
-                                                    <td className="py-2 text-muted" style={{ fontSize:11 }}>
-                                                        {file.uploadedAt ? new Date(file.uploadedAt).toLocaleString() : "—"}
+                                                    <td style={{ padding:"9px 12px",
+                                                        color:"#94a3b8", fontSize:11 }}>
+                                                        {file.uploadedAt
+                                                            ? new Date(file.uploadedAt).toLocaleString()
+                                                            : "—"}
                                                     </td>
                                                 </tr>
                                             );
-                                        })
-                                    }
-                                    {missionFiles.filter(f=>(f.detections||[]).length>0).length === 0 && (
-                                        <tr>
-                                            <td colSpan={4} className="text-center text-muted py-4">
-                                                No representative frames yet
-                                            </td>
-                                        </tr>
-                                    )}
+                                        })}
                                 </tbody>
                             </table>
                         </div>
-                    </div>
+                    )}
                 </div>
-
             </div>
         </div>
     );
 };
-
-// ── Need useRef in scope ──────────────────────────────────────────────────────
-import { useRef } from 'react';
 
 export default MissionDashboard;

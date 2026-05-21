@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(lsof -ti:3102)",
+      "Bash(xargs kill *)",
+      "Bash(curl -s http://localhost:3102)",
+      "Bash(npx babel *)",
+      "Bash(xxd)",
+      "Bash(npx vite *)"
+    ]
+  }
+}

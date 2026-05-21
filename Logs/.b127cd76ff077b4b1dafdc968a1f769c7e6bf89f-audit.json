@@ -6,21 +6,6 @@
     "auditLog": "/home/verababu/Downloads/hydroavia/Logs/.b127cd76ff077b4b1dafdc968a1f769c7e6bf89f-audit.json",
     "files": [
         {
-            "date": 1775111505242,
-            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-02_info.log",
-            "hash": "043a15ba55580b51a137f92b4d8f4654d28c40a20838a71a38e5b1ec1d26fdba"
-        },
-        {
-            "date": 1775207544957,
-            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-03_info.log",
-            "hash": "41ae0231301cb42d3f361307e52d1fdb198930234010a80666c2263fc6c9a1ba"
-        },
-        {
-            "date": 1775460134591,
-            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-06_info.log",
-            "hash": "c2b5d0bf53c8620fe60e526dde111ff3857a034a5e88f33a3bfb55eb61049a2d"
-        },
-        {
             "date": 1775544025209,
             "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-07_info.log",
             "hash": "bb6e6191b53167ce8e8b04717e0cf9a4ef89984bb7d0b0f2d68a3d8dd6d80489"
@@ -59,6 +44,21 @@
             "date": 1776313386387,
             "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-16_info.log",
             "hash": "f654ecc8242f6bc5a9c13a0f7f27338caeb9a5a66bc97aa4d03bebe170a61435"
+        },
+        {
+            "date": 1776397806431,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-17_info.log",
+            "hash": "ee8647a010ada8742cf6d50279649d2f989ed95207d9f8553d54e29c5a58260b"
+        },
+        {
+            "date": 1776656165856,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-20_info.log",
+            "hash": "aa7020c367d1c6f8e0e21d9961ac1b55f35878cb5abd1ca16ec6922ae1d05858"
+        },
+        {
+            "date": 1776745145316,
+            "name": "/home/verababu/Downloads/hydroavia/Logs/mr_2026-04-21_info.log",
+            "hash": "0013f2f8d41644c661f365550a5bc405ad74d7b42824fa45e00755dee10ebf4b"
         }
     ],
     "hashType": "sha256"
